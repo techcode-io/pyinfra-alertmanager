@@ -3,6 +3,7 @@
 import os
 import re
 import sys
+import textwrap
 import uuid
 from pathlib import Path
 from typing import Final, NamedTuple
@@ -197,9 +198,11 @@ def upgrade_ci() -> None:
             f"🤖 This PR was created automatically by the [Dependabot++ workflow]({workflow_url})",
         ]
     )
-    commit_message = (
-        f"{title}\n\nBumps {summary} as part of the automated project upgrade."
+    # Wrap the body to satisfy gitlint's B1 rule (body lines <= 80 chars).
+    commit_body = textwrap.fill(
+        f"Bumps {summary} as part of the automated project upgrade.", width=80
     )
+    commit_message = f"{title}\n\n{commit_body}"
 
     _write_github_output(
         {
