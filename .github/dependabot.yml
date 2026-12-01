@@ -15,8 +15,16 @@ updates:
       prefix: "build"
       include: "scope"
     groups:
+      dependencies:
+        dependency-type: "production"
+        update-types:
+          - "minor"
+          - "patch"
       dev-dependencies:
         dependency-type: "development"
+        update-types:
+          - "minor"
+          - "patch"
 
   - package-ecosystem: "github-actions"
     directory: "/"
@@ -35,6 +43,9 @@ updates:
       github-actions:
         patterns:
           - "*"
+        update-types:
+          - "minor"
+          - "patch"
 
   - package-ecosystem: "pre-commit"
     directory: "/"
@@ -53,4 +64,7 @@ updates:
       pre-commit-hooks:
         patterns:
           - "*"
+        update-types:
+          - "minor"
+          - "patch"
 
