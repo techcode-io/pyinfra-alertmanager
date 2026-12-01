@@ -7,6 +7,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.1.0] - 2026-12-01
+
 First public release.
 
 ### Added
@@ -24,4 +26,5 @@ First public release.
   storage directories, user and group.
 - Support for Python 3.12 to 3.15, managing `linux-amd64` hosts.
 
-[Unreleased]: https://github.com/techcode-io/pyinfra-alertmanager/commits/main
+[Unreleased]: https://github.com/techcode-io/pyinfra-alertmanager/compare/0.1.0...HEAD
+[0.1.0]: https://github.com/techcode-io/pyinfra-alertmanager/releases/tag/0.1.0
