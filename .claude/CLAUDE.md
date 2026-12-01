@@ -121,7 +121,9 @@ it before changing these workflows or `scripts/release.py` (keep the two scripts
 
 - `.github/workflows/ci.yml`: push to `main`, PRs and `workflow_call`; three chained jobs: `lint`,
   `test` (ubuntu × Python 3.12–3.15, installs podman) and `build` (`uv build`, uploads the `dist`
-  artifact). Every job uses `uv sync --locked`; actions are pinned by SHA.
+  artifact). Every job uses `uv sync --locked`; `actions/*` and
+  `techcode-io/github-actions/*` are trusted and referenced by tag (`@v7`, `@setup-uv/v1`) so
+  they update without pin bumps; any other third-party action stays pinned by SHA.
 - Releases are cut by manually dispatching two workflows on `main`, each running a `poe` task of
   `scripts/release.py` (runs `git`, `uv` and `gh` through `proclet`, a dev dependency):
   1. `pre-release.yml` (input: `X.Y.Z`) runs `release:pre`: refuses an empty `## [Unreleased]`

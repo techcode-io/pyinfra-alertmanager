@@ -16,13 +16,13 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - name: Checkout repository
-        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        uses: actions/checkout@v7
 
       - name: Setup github actions bot
-        uses: techcode-io/github-actions/setup-github-bot@cd725590b5db9dd4b9855453f3fc83f66e882abf # setup-github-bot/v1
+        uses: techcode-io/github-actions/setup-github-bot@setup-github-bot/v1
 
       - name: Install uv
-        uses: techcode-io/github-actions/setup-uv@2405d7673a491d75c00921d26022d35f3bab4a60 # setup-uv/v1
+        uses: techcode-io/github-actions/setup-uv@setup-uv/v1
 
       - name: Install dependencies
         run: uv sync --locked
