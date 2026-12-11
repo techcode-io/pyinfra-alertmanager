@@ -7,6 +7,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Changed
+
+- `poe lint` now also type-checks the sources with `ty`.
+
 ## [0.1.0] - 2026-12-01
 
 First public release.
