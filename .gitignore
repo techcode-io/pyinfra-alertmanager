@@ -10,6 +10,5 @@ dist
 .pytest_cache
 .ruff_cache
 .DS_Store
-pyrightconfig.json
 pyinfra-debug.log
 reports
