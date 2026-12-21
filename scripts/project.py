@@ -44,7 +44,17 @@ README_TABLE_PATTERN: Final[re.Pattern] = re.compile(
 
 def fetch_latest_version() -> str:
     """Return the latest alertmanager release version (eg ``0.30.1``), without the ``v`` prefix."""
-    response = urllib3.request("GET", LATEST_RELEASE_URL)
+    headers = {"Accept": "application/vnd.github+json"}
+    # Unauthenticated calls share the runner IP's 60 req/h quota and get rate-limited on CI.
+    if token := os.environ.get("GITHUB_TOKEN"):
+        headers["Authorization"] = f"Bearer {token}"
+    response = urllib3.request("GET", LATEST_RELEASE_URL, headers=headers)
+    if response.status != 200:
+        print(
+            f"GET {LATEST_RELEASE_URL} failed ({response.status}): {response.data.decode()}",
+            file=sys.stderr,
+        )
+        sys.exit(1)
     return response.json()["tag_name"].removeprefix("v")
 
 
